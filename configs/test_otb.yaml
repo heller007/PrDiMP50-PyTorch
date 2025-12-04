@@ -1,0 +1,15 @@
+# Test configuration for OTB
+
+model:
+  name: prdimp50
+  checkpoint: pretrained/prdimp50.pth
+
+tracking:
+  search_factor: 2.0
+  use_iou_refinement: true
+
+evaluation:
+  dataset: otb
+  root_dir: data/otb
+  device: cuda
+

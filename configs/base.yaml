@@ -1,0 +1,53 @@
+# Base configuration for PrDiMP50
+
+model:
+  name: prdimp50
+  backbone_pretrained: true
+  frozen_backbone_layers: null
+
+training:
+  num_epochs: 50
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+  
+  # Loss weights
+  cls_weight: 1.0
+  reg_weight: 1.0
+  
+  # Optimizer
+  optimizer:
+    type: adam
+    lr: 1e-4
+    backbone_lr: 1e-5
+    weight_decay: 1e-4
+  
+  # Scheduler
+  scheduler:
+    type: multistep
+    milestones: [30, 40]
+    gamma: 0.1
+  
+  # Gradient clipping
+  grad_clip: 10.0
+  
+  # Checkpointing
+  checkpoint_dir: checkpoints
+  save_freq: 10
+  resume: null
+
+data:
+  train:
+    dataset: got10k
+    root_dir: data/got10k
+    split: train
+  
+  val:
+    dataset: got10k
+    root_dir: data/got10k
+    split: val
+
+logging:
+  log_dir: experiments
+  tensorboard: true
+

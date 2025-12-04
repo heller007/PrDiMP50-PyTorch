@@ -1,0 +1,99 @@
+PrDiMP50-Implementation/
+│
+├── README.md                 # Main project overview
+├── requirements.txt          # Python dependencies
+├── environment.yml           # Conda environment (optional)
+├── setup.py                  # For pip installation (optional)
+│
+├── configs/                  # All training & inference configs
+│   ├── base.yaml
+│   ├── train_got10k.yaml
+│   ├── test_otb.yaml
+│   ├── test_lasot.yaml
+│   └── ablation/
+│
+├── data/                     # Dataset interfaces (NO large data)
+│   ├── got10k/
+│   ├── otb/
+│   ├── lasot/
+│   └── README.md
+│
+├── prdimp/                   # Core source code (Python package)
+│   ├── __init__.py
+│   │
+│   ├── models/               # Network architectures
+│   │   ├── backbone.py
+│   │   ├── classification_head.py
+│   │   ├── bbox_regression.py
+│   │   ├── iou_net.py
+│   │   ├── prdimp.py
+│   │   └── model_factory.py
+│   │
+│   ├── training/             # Training logic
+│   │   ├── trainer.py
+│   │   ├── loss.py
+│   │   ├── optimizer.py
+│   │   ├── lr_scheduler.py
+│   │   └── data_pipeline.py
+│   │
+│   ├── tracking/             # Inference & online tracking
+│   │   ├── tracker.py
+│   │   ├── local_optimization.py
+│   │   ├── search_region.py
+│   │   └── bounding_box.py
+│   │
+│   ├── datasets/             # Dataset loaders
+│   │   ├── got10k.py
+│   │   ├── otb.py
+│   │   ├── lasot.py
+│   │   └── transforms.py
+│   │
+│   ├── evaluation/           # Metrics & benchmark tools
+│   │   ├── otb_eval.py
+│   │   ├── got10k_eval.py
+│   │   └── metrics.py
+│   │
+│   ├── visualization/        # Internal feature & result visualization
+│   │   ├── feature_maps.py
+│   │   ├── response_maps.py
+│   │   ├── iou_refinement_vis.py
+│   │   └── trajectory_vis.py
+│   │
+│   └── utils/                # Common utilities
+│       ├── logging.py
+│       ├── checkpoint.py
+│       ├── config.py
+│       └── misc.py
+│
+├── scripts/                  # Entry-point scripts
+│   ├── train.py
+│   ├── test.py
+│   ├── demo_video.py
+│   └── export_onnx.py
+│
+├── experiments/              # Saved experiment logs
+│   ├── prdimp50_got10k/
+│   └── ablation_study/
+│
+├── notebooks/                # Research & visualization notebooks
+│   ├── dataset_analysis.ipynb
+│   ├── training_debug.ipynb
+│   ├── feature_visualization.ipynb
+│   └── benchmarking.ipynb
+│
+├── results/                  # Final paper-like results
+│   ├── quantitative/
+│   ├── qualitative/
+│   └── videos/
+│
+├── pretrained/               # Pretrained weights (small files)
+│
+├── docs/                     # Documentation & explanation
+│   ├── architecture.md
+│   ├── training_pipeline.md
+│   ├── iou_net.md
+│   └── experiments.md
+│
+└── .github/
+    ├── workflows/ci.yml
+    └── ISSUE_TEMPLATE.md

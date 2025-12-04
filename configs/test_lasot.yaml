@@ -1,0 +1,15 @@
+# Test configuration for LaSOT
+
+model:
+  name: prdimp50
+  checkpoint: pretrained/prdimp50.pth
+
+tracking:
+  search_factor: 2.0
+  use_iou_refinement: true
+
+evaluation:
+  dataset: lasot
+  root_dir: data/lasot
+  device: cuda
+

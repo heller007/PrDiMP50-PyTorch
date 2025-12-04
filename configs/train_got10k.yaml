@@ -1,0 +1,30 @@
+# Training configuration for GOT-10k
+
+_base_: base.yaml
+
+training:
+  num_epochs: 50
+  batch_size: 8
+  
+  optimizer:
+    type: adam
+    lr: 1e-4
+    backbone_lr: 1e-5
+    weight_decay: 1e-4
+  
+  scheduler:
+    type: multistep
+    milestones: [30, 40]
+    gamma: 0.1
+
+data:
+  train:
+    dataset: got10k
+    root_dir: data/got10k
+    split: train
+  
+  val:
+    dataset: got10k
+    root_dir: data/got10k
+    split: val
+
